@@ -1,0 +1,87 @@
+.root {
+    -fx-background-color: linear-gradient(to bottom, #1a1b26, #20222f);
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+.title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f2f2f5;
+    -fx-letter-spacing: 2px;
+}
+.turn-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+    -fx-text-fill: #9a9cb0;
+}
+.turn-x {
+    -fx-text-fill: #ff6f9c;
+}
+.turn-o {
+    -fx-text-fill: #4fd8d0;
+}
+.turn-draw {
+    -fx-text-fill: #f2c94c;
+}
+.board {
+    -fx-background-color: #23253a;
+    -fx-background-radius: 20;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 24, 0.2, 0, 8);
+}
+
+.cell {
+    -fx-background-color: #2a2c42;
+    -fx-background-radius: 14;
+    -fx-border-color: transparent;
+    -fx-border-radius: 14;
+    -fx-border-width: 1.5;
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+.cell:hover {
+    -fx-background-color: #323550;
+    -fx-border-color: #4a4d6e;
+}
+
+.mark-x {
+    -fx-text-fill: #ff6f9c;
+    -fx-effect: dropshadow(gaussian, rgba(255,111,156,0.35), 10, 0.3, 0, 0);
+}
+.mark-o {
+    -fx-text-fill: #4fd8d0;
+    -fx-effect: dropshadow(gaussian, rgba(79,216,208,0.35), 10, 0.3, 0, 0);
+}
+
+.win-cell {
+    -fx-background-color: #3a3520;
+    -fx-border-color: #f2c94c;
+    -fx-border-width: 1.5;
+}
+
+.score-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 0.5px;
+    -fx-text-fill: #9a9cb0;
+}
+
+.neon-button {
+    -fx-background-color: #2a2c42;
+    -fx-background-radius: 12;
+    -fx-border-color: #4a4d6e;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #f2f2f5;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+    -fx-padding: 10 30 10 30;
+    -fx-cursor: hand;
+}
+.neon-button:hover {
+    -fx-background-color: #323550;
+    -fx-border-color: #6a6d9e;
+}
