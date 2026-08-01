@@ -10,12 +10,13 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class Main extends Application {
-
     public static void main(String[] args) {
         launch(args);
     }
 
     private final GameLogic game = new GameLogic();
+    private final SoundManager soundManager = new SoundManager();
+    private GalaxyBackground galaxyBg;
     private BoardView boardView;
     private Label turnLabel;
     private Label scoreLabel;
@@ -24,6 +25,8 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+        galaxyBg = new GalaxyBackground(480, 620);
+
         Label title = new Label("GAME TIC TAC TOE");
         title.getStyleClass().add("title");
 
@@ -62,9 +65,20 @@ public class Main extends Application {
         root.setAlignment(Pos.CENTER);
         root.setPadding(new Insets(30));
         root.getStyleClass().add("root");
+        root.setStyle("-fx-background-color: transparent;");
 
-        Scene scene = new Scene(root, 480, 620);
+        StackPane mainContainer = new StackPane(galaxyBg, root);
+        mainContainer.setAlignment(Pos.CENTER);
+
+        Scene scene = new Scene(mainContainer, 480, 620);
         scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+
+        stage.widthProperty().addListener((obs, oldW, newW) -> {
+            galaxyBg.setWidth(newW.doubleValue());
+        });
+        stage.heightProperty().addListener((obs, oldH, newH) -> {
+            galaxyBg.setHeight(newH.doubleValue());
+        });
 
         stage.setTitle("TIC-TAC-TOE");
         stage.setScene(scene);
@@ -80,10 +94,17 @@ public class Main extends Application {
         if (game.isGameOver()) return;
         if (!game.play(row, col)) return;
 
+        soundManager.playClick();
+
         if (game.isGameOver()) {
-            if (game.isDraw()) scoreDraw++;
-            else if (game.getWinner() == GameLogic.PLAYER_X) scoreX++;
-            else scoreO++;
+            if (game.isDraw()) {
+                scoreDraw++;
+                soundManager.playDraw();
+            } else {
+                if (game.getWinner() == GameLogic.PLAYER_X) scoreX++;
+                else scoreO++;
+                soundManager.playWin();
+            }
         }
         refreshView();
     }
